@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Description</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="ProDes.css">
+</head>
+
+<body>
+
+    <div class="main-header px-3 d-flex align-items-center justify-content-between">
+        <button class="nav-hamburger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSubnav"
+            aria-controls="mobileSubnav" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Rokomari.com_logo.png" alt="logo">
+
+
+        <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="search-container">
+                <i class="bi bi-search search-btn" id="searchButton"></i>
+                <input type="text" id="searchBar" placeholder="" class="form-control">
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <button class="mobile-search-toggle" id="mobileSearchToggle">
+                <i class="bi bi-search"></i>
+            </button>
+
+            <a href="#" style="text-decoration:none;">
+                <button class="login-btn">
+                    <i class="bi bi-person"></i>
+                    <span>Hello, Sign In</span>
+                </button>
+            </a>
+
+            <a href="#">
+                <button class="cart-btn" id="cartButton">
+                    <i class="bi bi-cart"></i>
+                </button>
+            </a>
+        </div>
+    </div>
+    <div class="category-bar d-none d-lg-flex">
+        <a href="#">Books</a>
+        <a href="#">Admission</a>
+        <a href="#">Publications</a>
+        <a href="#">Author</a>
+        <a href="#">kids Books</a>
+        <a href="#">Electronics</a>
+        <a href="#">Stationary</a>
+        <a href="#">Bestsellers</a>
+        <a href="#">Super Store</a>
+    </div>
+    <div class="mobile-search-expanded" id="mobileSearchExpanded">
+        <div style="position: relative;">
+            <div class="search-container" style="display: block !important;">
+                <input type="text" id="mobileSearchBar" placeholder="" class="form-control">
+            </div>
+            <button class="mobile-search-close" id="mobileSearchClose">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start mobile-subnav-offcanvas" tabindex="-1" id="mobileSubnav"
+        aria-labelledby="mobileSubnavLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="mobileSubnavLabel">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Rokomari.com_logo.png" width="100"
+                    alt="logo">
+            </h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body mobile-subnav">
+            <a class="mobile-link" href="#"><span><i class="bi bi-book" style="font-size:13px ;color:white"></i>
+                    Books</span><i class="bi bi-chevron-down"></i></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-mortarboard" style="font-size:13px ;color:white"></i>
+                    Admission</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-newspaper" style="font-size:13px ;color:white"></i>
+                    Publications</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-pen" style="font-size:13px ;color:white"></i>
+                    Author</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-journal-richtext"
+                        style="font-size:13px ;color:white"></i> Kids Books</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-laptop" style="font-size:13px ;color:white"></i>
+                    Electronics</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-pencil" style="font-size:13px ;color:white"></i>
+                    Stationary</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-star" style="font-size:13px ;color:white"></i>
+                    Bestsellers</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-bag" style="font-size:13px ;color:white"></i> Super
+                    Store</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-truck" style="font-size:13px ;color:white"></i> Order
+                    Track</span></a>
+        </div>
+    </div>
+
+    
+    <div class="product-wrap">
+        <div class="row g-4">
+
+            
+            <div class="col-md-6">
+
+                <div class="main-img-box">
+                    <button class="img-nav prev" type="button" id="prevBtn">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
+                        alt="product">
+
+                    <button class="img-nav next" type="button" id="nextBtn">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="thumbs">
+                    <img class="active" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f"
+                        alt="thumb 1">
+
+                    <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e" alt="thumb 2">
+
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570" alt="thumb 3">
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="text-muted mb-2">Home / Premium Items</div>
+
+                <h3 class="fw-bold mb-3">
+                    Pendrive 64GB 10x Speed USB 3.2 FX3CGBM
+                </h3>
+
+                <div class="mb-2">
+                    <span class="price-now">BDT 490</span>
+                </div>
+
+                <div class="discount-badge">50% discount</div>
+
+                <div class="my-3">
+                    <small class="text-muted">Product Code: P0391</small>
+                </div>
+
+                <div class="mb-3">
+                    <div class="fw-bold mb-2">Size:</div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="button" class="size-btn btn btn-outline-dark btn-sm">S</button>
+                        <button type="button" class="size-btn btn btn-outline-dark btn-sm">M</button>
+                        <button type="button" class="size-btn btn btn-outline-dark btn-sm">L</button>
+                        <button type="button" class="size-btn btn btn-outline-dark btn-sm">XL</button>
+                        <button type="button" class="size-btn btn btn-outline-dark btn-sm">XXL</button>
+                    </div>
+
+                </div>
+
+                <div class="mb-2 fw-bold">
+                    Brand: <span class="fw-normal">Own / Local</span>
+                </div>
+
+        
+                <div class="qty-box">
+                    <button type="button" id="qtyMinus">−</button>
+                    <input id="qtyInput" value="1" readonly>
+                    <button type="button" id="qtyPlus">+</button>
+                </div>
+
+
+            
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <button class="btn-cart">Add to Cart</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn-order">Place Order</button>
+                    </div>
+                </div>
+
+                
+                <div class="call-btn mb-3">
+                    <i class="bi bi-telephone-fill me-2"></i> 01746116551
+                </div>
+
+               
+                <div class="delivery-box">
+                    <i class="bi bi-box-seam fs-2"></i>
+                    <div>
+                        Inside Dhaka 80 Tk <br>
+                        Outside Dhaka 120 Tk
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="newsletter">
+            <h3>Subscribe and be a part of Rokomari and get exciting offers!</h3><br><br>
+            <div class="newsletter-input-group">
+                <input type="email" placeholder="Enter your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+
+        <div class="service-features">
+            <div class="feature-box">
+                <i class="bi bi-cash-coin"></i>
+                <div>
+                    <div class="feature-title">CASH ON DELIVERY</div>
+                    <div class="feature-text">Pay cash at your doorstep</div>
+                </div>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-truck"></i>
+                <div>
+                    <div class="feature-title">DELIVERY</div>
+                    <div class="feature-text">All over Bangladesh</div>
+                </div>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-arrow-repeat"></i>
+                <div>
+                    <div class="feature-title">HAPPY RETURN</div>
+                    <div class="feature-text">7 days return facility</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Rokomari.com_logo.png" alt="Rokomari">
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-headset"></i> Customer Care</div>
+                    <div class="info-text">Hotline: <strong>16297</strong> (9 AM to 8 PM, Saturday to Thursday)</div>
+                    <div class="info-link">care@rokomari.com</div>
+                </div>
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-shop"></i> To be a seller!</div>
+                    <div class="info-link">seller@rokomari.com</div>
+                </div>
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-building"></i> Corporate Sales</div>
+                    <div class="info-text">01708166238 (Whatsapp)</div>
+                    <div class="info-link">sales@rokomari.com</div>
+                </div>
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-geo-alt"></i> Address</div>
+                    <div class="info-text">2/1/E, Eden Center, Arambag, Motijheel, Dhaka-1000</div>
+                </div>
+            </div>
+
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Store</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Books</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Super Store</a></li>
+                    <li><a href="#">Gift Voucher</a></li>
+                    <li><a href="#">Stationery</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Customer Service</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-col">
+                <h4 class="footer-heading">About Rokomari</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+
+                <h4 class="footer-heading">JOIN US</h4>
+                <div class="social-icons">
+                    <a class="fb"><i class="bi bi-facebook"></i></a>
+                    <a class="tw"><i class="bi bi-twitter"></i></a>
+                    <a class="tg"><i class="bi bi-telegram"></i></a>
+                    <a class="wa"><i class="bi bi-whatsapp"></i></a>
+                    <a class="ln"><i class="bi bi-linkedin"></i></a>
+                    <a class="ig"><i class="bi bi-instagram"></i></a>
+                    <a class="yt"><i class="bi bi-youtube"></i></a>
+                </div>
+
+                <div class="download-section">
+                    <h4>Download App</h4>
+                    <div class="download-buttons">
+                        <a><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/320px-Download_on_the_App_Store_Badge.svg.png"></a>
+                        <a><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/320px-Google_Play_Store_badge_EN.svg.png"></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2025 Rokomari.com. All rights reserved. Designed for book lovers</p>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            
+            const phrase = "Search for books, electronics, and more...";
+            const element = document.getElementById("searchBar");
+            const mobileElement = document.getElementById("mobileSearchBar");
+            let charIndex = 0;
+
+            function typeWriter() {
+                if (element) element.setAttribute("placeholder", phrase.substring(0, charIndex));
+                if (mobileElement) mobileElement.setAttribute("placeholder", phrase.substring(0, charIndex));
+
+                charIndex++;
+                if (charIndex <= phrase.length) {
+                    setTimeout(typeWriter, 80);
+                } else {
+                    setTimeout(() => {
+                        charIndex = 0;
+                        typeWriter();
+                    }, 2000);
+                }
+            }
+            typeWriter();
+
+
+            
+            const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+            const mobileSearchExpanded = document.getElementById('mobileSearchExpanded');
+            const mobileSearchClose = document.getElementById('mobileSearchClose');
+            const mobileSearchBar = document.getElementById('mobileSearchBar');
+
+            if (mobileSearchToggle && mobileSearchExpanded) {
+                mobileSearchToggle.addEventListener('click', () => {
+                    mobileSearchExpanded.classList.add('active');
+                    setTimeout(() => mobileSearchBar && mobileSearchBar.focus(), 300);
+                });
+            }
+
+            if (mobileSearchClose && mobileSearchExpanded) {
+                mobileSearchClose.addEventListener('click', () => {
+                    mobileSearchExpanded.classList.remove('active');
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (mobileSearchExpanded && mobileSearchExpanded.classList.contains('active')) {
+                    if (!mobileSearchExpanded.contains(e.target) &&
+                        mobileSearchToggle &&
+                        !mobileSearchToggle.contains(e.target)) {
+                        mobileSearchExpanded.classList.remove('active');
+                    }
+                }
+            });
+
+            if (mobileSearchBar) {
+                mobileSearchBar.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const searchValue = mobileSearchBar.value;
+                        if (searchValue) alert("Searching for: " + searchValue);
+                    }
+                });
+            }
+
+            
+            let slideIndex = 0;
+
+            function showSlides() {
+                const slides = document.getElementsByClassName("slide");
+                const dots = document.getElementsByClassName("dot");
+
+                if (!slides.length || !dots.length) return;
+
+                for (let i = 0; i < slides.length; i++) slides[i].classList.remove("active");
+                for (let i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+
+                slideIndex++;
+                if (slideIndex > slides.length) slideIndex = 1;
+
+                slides[slideIndex - 1].classList.add("active");
+                dots[slideIndex - 1].classList.add("active");
+
+                setTimeout(showSlides, 2000);
+            }
+            showSlides();
+
+            window.currentSlide = function (n) {
+                const slides = document.getElementsByClassName("slide");
+                const dots = document.getElementsByClassName("dot");
+                if (!slides.length || !dots.length) return;
+
+                slideIndex = n;
+                for (let i = 0; i < slides.length; i++) slides[i].classList.remove("active");
+                for (let i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+
+                slides[slideIndex].classList.add("active");
+                dots[slideIndex].classList.add("active");
+            };
+
+            
+            window.scrollCategoryItems = function (direction) {
+                const container = document.getElementById("categoryItemsScroll");
+                if (!container) return;
+
+                container.scrollBy({
+                    left: direction * 250,
+                    behavior: "smooth"
+                });
+            };
+
+            
+            const mainImage = document.getElementById("mainImage");
+            const prevBtn = document.getElementById("prevBtn");
+            const nextBtn = document.getElementById("nextBtn");
+            const thumbs = Array.from(document.querySelectorAll(".thumbs img"));
+
+            if (mainImage && prevBtn && nextBtn && thumbs.length) {
+
+                const images = thumbs.map(t => t.src);
+                let currentIndex = 0;
+
+                function setMain(index) {
+                    currentIndex = index;
+                    mainImage.src = images[currentIndex];
+
+                    thumbs.forEach((t, i) => {
+                        t.classList.toggle("active", i === currentIndex);
+                    });
+                }
+
+                function nextImg() {
+                    setMain((currentIndex + 1) % images.length);
+                }
+
+                function prevImg() {
+                    setMain((currentIndex - 1 + images.length) % images.length);
+                }
+                nextBtn.addEventListener("click", nextImg);
+                prevBtn.addEventListener("click", prevImg);
+                thumbs.forEach((thumb, index) => {
+                    thumb.addEventListener("click", () => setMain(index));
+                });
+                setMain(0);
+            }
+            
+            const qtyInput = document.getElementById("qtyInput");
+            const qtyPlus = document.getElementById("qtyPlus");
+            const qtyMinus = document.getElementById("qtyMinus");
+
+            let qtyValue = parseInt(qtyInput.value, 10) || 1;
+
+            qtyPlus.addEventListener("click", () => {
+                qtyValue++;
+                qtyInput.value = qtyValue;
+            });
+
+            qtyMinus.addEventListener("click", () => {
+                if (qtyValue > 1) {
+                    qtyValue--;
+                    qtyInput.value = qtyValue;
+                }
+            });
+
+
+            
+            const sizeBtns = document.querySelectorAll(".size-btn");
+
+            sizeBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    sizeBtns.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                });
+            });
+
+
+
+        });
+    </script>
+</body>
+
+</html>

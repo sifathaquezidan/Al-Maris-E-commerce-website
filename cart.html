@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+    <div class="main-header px-3 d-flex align-items-center justify-content-between">
+        <button class="nav-hamburger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSubnav"
+            aria-controls="mobileSubnav" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Rokomari.com_logo.png" alt="logo">
+
+
+        <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="search-container">
+                <i class="bi bi-search search-btn" id="searchButton"></i>
+                <input type="text" id="searchBar" placeholder="" class="form-control">
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <button class="mobile-search-toggle" id="mobileSearchToggle">
+                <i class="bi bi-search"></i>
+            </button>
+
+            <a href="#" style="text-decoration:none;">
+                <button class="login-btn">
+                    <i class="bi bi-person"></i>
+                    <span>Hello, Sign In</span>
+                </button>
+            </a>
+
+            <a href="#">
+                <button class="cart-btn" id="cartButton">
+                    <i class="bi bi-cart"></i>
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <div class="category-bar d-none d-lg-flex">
+        <a href="#">Books</a>
+        <a href="#">Admission</a>
+        <a href="#">Publications</a>
+        <a href="#">Author</a>
+        <a href="#">kids Books</a>
+        <a href="#">Electronics</a>
+        <a href="#">Stationary</a>
+        <a href="#">Bestsellers</a>
+        <a href="#">Super Store</a>
+    </div>
+
+    <div class="cart-wrap">
+        <div class="row g-3">
+
+            <!-- LEFT SIDE -->
+            <div class="col-lg-8 cart-left">
+
+                <div class="select-all-bar">
+                    <label class="d-flex align-items-center gap-2 m-0">
+                        <input type="checkbox" id="selectAll" class="form-check-input item-check" checked>
+                        <span><strong>Select All</strong> (<span id="itemCount">0</span> items)</span>
+                    </label>
+
+                    <div class="total-inline">
+                        Your total:
+                        <span class="old" id="oldTotal">0 Tk.</span>
+                        <span class="new" id="newTotal">0 Tk.</span>
+                    </div>
+                </div>
+
+                <!-- EMPTY MESSAGE -->
+                <div id="emptyMsg" class="empty-msg">
+                    Your cart is empty.
+                </div>
+
+                <!-- ITEM LIST -->
+                <div id="cartItems">
+
+                    <!-- ITEM CARD (duplicate for more products) -->
+                    <div class="item-card" data-price="180" data-oldprice="756">
+                        <input type="checkbox" class="form-check-input item-check itemSelect" checked>
+
+                        <div class="item-img">
+                            <img src="https://images.unsplash.com/photo-1580915411954-282cb1d1b7a2?q=80&w=400&auto=format&fit=crop"
+                                alt="">
+                        </div>
+
+                        <div class="item-info">
+                            <span class="quick-deal">QUICK DEAL</span>
+                            <h6 class="item-title">Anti Slip Fridge Mat Fresh Food Storage (4 pcs)</h6>
+                            <div class="item-brand">Non-Brand</div>
+
+                            <i class="bi bi-trash item-actions removeBtn" title="Remove item"></i>
+                        </div>
+
+                        <div class="qty-box">
+                            <button class="minusBtn" type="button">−</button>
+                            <input class="qtyInput" value="1" readonly>
+                            <button class="plusBtn" type="button">+</button>
+                        </div>
+
+                        <div class="item-price">
+                            <span class="new lineNew">180 Tk.</span>
+                            <span class="old lineOld">756 Tk.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- RIGHT SIDE SUMMARY -->
+            <div class="col-lg-4">
+                <div class="summary-card">
+                    <div class="summary-title">Checkout Summary</div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">0 Tk.</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery and Website Service Charge</span>
+                        <span id="delivery">0 Tk.</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Total</span>
+                        <span id="total">0 Tk.</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <strong>Payable Total</strong>
+                        <strong id="payable">0 Tk.</strong>
+                    </div>
+
+                    <div class="promo-box">
+                        <span>You are saving <span id="savingPercent">0%</span></span>
+                        <span class="badge bg-warning text-dark">Promo</span>
+                    </div>
+
+                    <button id="checkoutBtn" class="checkout-btn">
+                        Proceed to Checkout <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    <button id="giftBtn" class="gift-btn">
+                        Order as a Gift
+                    </button>
+
+                    <p class="text-muted mt-3 mb-0" style="font-size:14px;">
+                        Apply Promo Code or Voucher Code on the Shipping Page
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="mobile-search-expanded" id="mobileSearchExpanded">
+        <div style="position: relative;">
+            <div class="search-container" style="display: block !important;">
+                <input type="text" id="mobileSearchBar" placeholder="" class="form-control">
+            </div>
+            <button class="mobile-search-close" id="mobileSearchClose">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start mobile-subnav-offcanvas" tabindex="-1" id="mobileSubnav"
+        aria-labelledby="mobileSubnavLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="mobileSubnavLabel">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Rokomari.com_logo.png" width="100"
+                    alt="logo">
+            </h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body mobile-subnav">
+            <a class="mobile-link" href="#"><span><i class="bi bi-book" style="font-size:13px ;color:white"></i>
+                    Books</span><i class="bi bi-chevron-down"></i></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-mortarboard" style="font-size:13px ;color:white"></i>
+                    Admission</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-newspaper" style="font-size:13px ;color:white"></i>
+                    Publications</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-pen" style="font-size:13px ;color:white"></i>
+                    Author</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-journal-richtext"
+                        style="font-size:13px ;color:white"></i> Kids Books</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-laptop" style="font-size:13px ;color:white"></i>
+                    Electronics</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-pencil" style="font-size:13px ;color:white"></i>
+                    Stationary</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-star" style="font-size:13px ;color:white"></i>
+                    Bestsellers</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-bag" style="font-size:13px ;color:white"></i> Super
+                    Store</span></a>
+            <a class="mobile-link" href="#"><span><i class="bi bi-truck" style="font-size:13px ;color:white"></i> Order
+                    Track</span></a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="newsletter">
+            <h3>Subscribe and be a part of Rokomari and get exciting offers!</h3><br><br>
+            <div class="newsletter-input-group">
+                <input type="email" placeholder="Enter your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+
+        <div class="service-features">
+            <div class="feature-box">
+                <i class="bi bi-cash-coin"></i>
+                <div>
+                    <div class="feature-title">CASH ON DELIVERY</div>
+                    <div class="feature-text">Pay cash at your doorstep</div>
+                </div>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-truck"></i>
+                <div>
+                    <div class="feature-title">DELIVERY</div>
+                    <div class="feature-text">All over Bangladesh</div>
+                </div>
+            </div>
+            <div class="feature-box">
+                <i class="bi bi-arrow-repeat"></i>
+                <div>
+                    <div class="feature-title">HAPPY RETURN</div>
+                    <div class="feature-text">7 days return facility</div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Rokomari.com_logo.png" alt="Rokomari">
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-headset"></i> Customer Care</div>
+                    <div class="info-text">Hotline: <strong>16297</strong> (9 AM to 8 PM, Saturday to Thursday)</div>
+                    <div class="info-link">care@rokomari.com</div>
+                </div>
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-shop"></i> To be a seller!</div>
+                    <div class="info-link">seller@rokomari.com</div>
+                </div>
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-building"></i> Corporate Sales</div>
+                    <div class="info-text">01708166238 (Whatsapp)</div>
+                    <div class="info-link">sales@rokomari.com</div>
+                </div>
+                <div class="footer-info">
+                    <div class="info-title"><i class="bi bi-geo-alt"></i> Address</div>
+                    <div class="info-text">2/1/E, Eden Center, Arambag, Motijheel, Dhaka-1000</div>
+                </div>
+            </div>
+
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Store</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Books</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Super Store</a></li>
+                    <li><a href="#">Gift Voucher</a></li>
+                    <li><a href="#">Stationery</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Customer Service</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-col">
+                <h4 class="footer-heading">About Rokomari</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+
+                <h4 class="footer-heading">JOIN US</h4>
+                <div class="social-icons">
+                    <a class="fb"><i class="bi bi-facebook"></i></a>
+                    <a class="tw"><i class="bi bi-twitter"></i></a>
+                    <a class="tg"><i class="bi bi-telegram"></i></a>
+                    <a class="wa"><i class="bi bi-whatsapp"></i></a>
+                    <a class="ln"><i class="bi bi-linkedin"></i></a>
+                    <a class="ig"><i class="bi bi-instagram"></i></a>
+                    <a class="yt"><i class="bi bi-youtube"></i></a>
+                </div>
+
+                <div class="download-section">
+                    <h4>Download App</h4>
+                    <div class="download-buttons">
+                        <a><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/320px-Download_on_the_App_Store_Badge.svg.png"></a>
+                        <a><img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/320px-Google_Play_Store_badge_EN.svg.png"></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2025 Rokomari.com. All rights reserved. Designed for book lovers</p>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        const phrase = "Search for books, electronics, and more...";
+        let element = document.getElementById("searchBar");
+        let mobileElement = document.getElementById("mobileSearchBar");
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (element) {
+                element.setAttribute("placeholder", phrase.substring(0, charIndex));
+            }
+            if (mobileElement) {
+                mobileElement.setAttribute("placeholder", phrase.substring(0, charIndex));
+            }
+            charIndex++;
+
+            if (charIndex <= phrase.length) {
+                setTimeout(typeWriter, 80);
+            } else {
+                setTimeout(() => {
+                    charIndex = 0;
+                    typeWriter();
+                }, 2000);
+            }
+        }
+
+        typeWriter();
+
+        const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+        const mobileSearchExpanded = document.getElementById('mobileSearchExpanded');
+        const mobileSearchClose = document.getElementById('mobileSearchClose');
+        const mobileSearchBar = document.getElementById('mobileSearchBar');
+
+        if (mobileSearchToggle) {
+            mobileSearchToggle.addEventListener('click', function () {
+                mobileSearchExpanded.classList.add('active');
+                setTimeout(() => {
+                    mobileSearchBar.focus();
+                }, 300);
+            });
+        }
+
+        if (mobileSearchClose) {
+            mobileSearchClose.addEventListener('click', function () {
+                mobileSearchExpanded.classList.remove('active');
+            });
+        }
+
+        document.addEventListener('click', function (e) {
+            if (mobileSearchExpanded.classList.contains('active')) {
+                if (!mobileSearchExpanded.contains(e.target) && mobileSearchToggle && !mobileSearchToggle.contains(e.target)) {
+                    mobileSearchExpanded.classList.remove('active');
+                }
+            }
+        });
+
+        if (mobileSearchBar) {
+            mobileSearchBar.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    const searchValue = mobileSearchBar.value;
+                    if (searchValue) {
+                        alert("Searching for: " + searchValue);
+                    }
+                }
+            });
+        }
+
+        const deliveryCharge = 50;
+
+        const selectAll = document.getElementById("selectAll");
+        const cartItemsWrap = document.getElementById("cartItems");
+        const emptyMsg = document.getElementById("emptyMsg");
+
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        const giftBtn = document.getElementById("giftBtn");
+
+        function getCards() {
+            return Array.from(document.querySelectorAll(".item-card"));
+        }
+        function getChecks() {
+            return Array.from(document.querySelectorAll(".itemSelect"));
+        }
+
+        function formatTk(v) { return v + " Tk."; }
+
+        function recalcTotals() {
+            const cards = getCards();
+            const checks = getChecks();
+
+            let subtotal = 0;
+            let oldSubtotal = 0;
+            let checkedCount = 0;
+
+            cards.forEach(card => {
+                const checked = card.querySelector(".itemSelect").checked;
+                const qty = parseInt(card.querySelector(".qtyInput").value, 10);
+
+                const price = parseFloat(card.dataset.price);
+                const oldPrice = parseFloat(card.dataset.oldprice);
+
+                // update per-line price text
+                card.querySelector(".lineNew").textContent = formatTk(price * qty);
+                card.querySelector(".lineOld").textContent = formatTk(oldPrice * qty);
+
+                if (checked) {
+                    subtotal += price * qty;
+                    oldSubtotal += oldPrice * qty;
+                    checkedCount++;
+                }
+            });
+
+            document.getElementById("itemCount").textContent = cards.length;
+
+            document.getElementById("subtotal").textContent = formatTk(subtotal);
+            document.getElementById("oldTotal").textContent = formatTk(oldSubtotal);
+            document.getElementById("newTotal").textContent = formatTk(subtotal);
+
+            const hasItemsChecked = checkedCount > 0;
+            const delivery = hasItemsChecked ? deliveryCharge : 0;
+            const total = subtotal + delivery;
+
+            document.getElementById("delivery").textContent = formatTk(delivery);
+            document.getElementById("total").textContent = formatTk(total);
+            document.getElementById("payable").textContent = formatTk(total);
+
+            // saving %
+            let savingPercent = 0;
+            if (oldSubtotal > 0) {
+                savingPercent = Math.round(((oldSubtotal - subtotal) / oldSubtotal) * 100);
+            }
+            document.getElementById("savingPercent").textContent = savingPercent + "%";
+
+            const allChecked = checks.length && checks.every(c => c.checked);
+            selectAll.checked = allChecked;
+
+            if (cards.length === 0) {
+                emptyMsg.style.display = "block";
+                checkoutBtn.classList.add("disabled-btn");
+                giftBtn.classList.add("disabled-btn");
+            } else {
+                emptyMsg.style.display = "none";
+                checkoutBtn.classList.toggle("disabled-btn", !hasItemsChecked);
+                giftBtn.classList.toggle("disabled-btn", !hasItemsChecked);
+            }
+        }
+
+        function attachCardEvents(card) {
+            const minus = card.querySelector(".minusBtn");
+            const plus = card.querySelector(".plusBtn");
+            const qtyInput = card.querySelector(".qtyInput");
+            const removeBtn = card.querySelector(".removeBtn");
+            const check = card.querySelector(".itemSelect");
+
+            plus.addEventListener("click", () => {
+                qtyInput.value = parseInt(qtyInput.value, 10) + 1;
+                recalcTotals();
+            });
+
+            minus.addEventListener("click", () => {
+                const v = parseInt(qtyInput.value, 10);
+                if (v > 1) {
+                    qtyInput.value = v - 1;
+                    recalcTotals();
+                }
+            });
+
+            removeBtn.addEventListener("click", () => {
+                card.remove();
+                recalcTotals();
+            });
+
+            check.addEventListener("change", recalcTotals);
+        }
+
+        getCards().forEach(attachCardEvents);
+
+        selectAll.addEventListener("change", () => {
+            getChecks().forEach(c => c.checked = selectAll.checked);
+            recalcTotals();
+        });
+
+        checkoutBtn.addEventListener("click", () => {
+            if (checkoutBtn.classList.contains("disabled-btn")) return;
+            alert("Proceeding to checkout...");
+        });
+
+        giftBtn.addEventListener("click", () => {
+            if (giftBtn.classList.contains("disabled-btn")) return;
+            alert("Ordering as gift...");
+        });
+
+        recalcTotals();
+
+    </script>
+
+</body>
+
+</html>
